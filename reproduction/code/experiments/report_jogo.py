@@ -66,7 +66,7 @@ def _float(text, kind, label):
             if kind == 'table':
                 block = block.replace('[htbp]', '[!htbp]').replace('[H]', '[!htbp]')
                 return r'\FloatBarrier' + '\n' + block + '\n' + r'\FloatBarrier'
-            return block.replace('[htbp]', '[H]')
+            return block.replace('[htbp]', '[!t]')
     raise ValueError(label)
 
 
