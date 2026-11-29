@@ -302,6 +302,7 @@ def main():
     assert refined_raw['protocol']['extra_global_calls']==1 and refined_raw['protocol']['target_upper'] is None
     assert refined_raw['protocol']['all_conditions_retained'] and refined_raw['protocol']['no_new_algorithm_claim']
     baseline=refs[(4.,0.)]['instance'];local_count=0
+    localization_by_power={power:[] for power in POWERS}
     for key,row in refs.items():
         family='single_facet' if key[0]==4. else 'power_stress'
         tag=lambda value:f'{value:g}'.replace('-','m').replace('.','p')
@@ -316,12 +317,22 @@ def main():
         assert all(name in row and row[name]==value for name,value in individual.items())
         model_checks(row,baseline);reference_checks(row)
         applies,_=halfspace_checks(row);local_count+=applies
+        if applies:localization_by_power[key[0]].append(key[1])
         deployment_checks(defaults[key],row);refinement_checks(refined[key],defaults[key],row)
     warnings_default=sum(len(row['warning_messages']) for row in defaults.values())
     warnings_refined=sum(len(row['warning_messages']) for row in refined.values())
     assert warnings_default==22 and warnings_refined==10
     assert sum(row['detected'] for row in defaults.values())==default_raw['summary']['detected']==22
     assert sum(row['detected'] for row in refined.values())==refined_raw['summary']['refined_detections']==22
+    assert localization_by_power=={.5:[],1.:[],2.:[s for s in OFFSETS if s!=1.5],4.:OFFSETS}
+    threshold=1e-6
+    reference_positive={key for key,row in refs.items() if bands(row)['absolute'][0]>threshold}
+    default_positive={key for key,row in defaults.items() if row['detected']}
+    refined_positive={key for key,row in refined.items() if row['detected']}
+    assert len(reference_positive)==22 and reference_positive==default_positive==refined_positive
+    for offset in OFFSETS:
+        displayed={f"{np.mean(bands(refs[(power,offset)])['relative_percent']):.2f}" for power in [1.,2.,4.]}
+        assert len(displayed)==1,offset
     primary=refs[(.5,.5)];primary_refined=refined[(.5,.5)];primary_bands=bands(primary)
     diagnostic=primary['localization_diagnostics']
     assert not diagnostic['halfspace_formula_applies']
@@ -343,6 +354,10 @@ def main():
         all_reference_physical_schedules_feasible=True,
         endpoint_reporting_guard=GUARD,single_facet_exact_formula_cases=9,
         whole_prior_localization_cases=local_count,default_detections=22,refined_detections=22,
+        localization_offsets_by_power={f'{power:g}':offsets for power,offsets in localization_by_power.items()},
+        reference_lower_bound_positive_conditions=len(reference_positive),
+        detection_threshold=threshold,all_reference_lower_bound_positive_conditions_detected=True,
+        one_two_four_kw_displayed_relative_excesses_agree=True,
         uniform_extra_global_calls_per_condition=1,actual_algorithm_anchors_used_in_all_refinements=True,
         corner_initialization_queries=16,no_supplied_reference_center_in_recorded_protocol=True,
         warnings_retained=dict(default=warnings_default,refinement=warnings_refined),

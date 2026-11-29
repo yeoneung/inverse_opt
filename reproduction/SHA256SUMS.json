@@ -17,7 +17,7 @@
   "code/experiments/render_submission_figures.py": "724f0f1c8f90afe00b1bfb600d95d55684fa35c8be93402072683258bd165972",
   "code/experiments/report_balanced_base.py": "6164cf61be98d7ce7111beb8ee2359e0f97b3d065ad7f87a243f60f7a3928298",
   "code/experiments/report_consistency_separation.py": "81d863f0ba914e64ba8bbe405f99c9911310342f874656a3f61182c8d34421ec",
-  "code/experiments/report_jogo.py": "702618bda3903024f87801f404c6a6ffd23172ac6fb534838cff9fcfb2130f00",
+  "code/experiments/report_jogo.py": "3b734746521287a28e220dc288f2990a74c12097cdca571211ee6b03254e294c",
   "code/experiments/report_multidimensional.py": "5319cc0464a267982d6bb45e9950dadc44102fe7fe50b73d0dc81745fb12e149",
   "code/experiments/report_scalar_studies.py": "3e7d1cdbb04db8c12671a9a49573e77a3e1c52c9728e7d086b91de4e2ddcb17f",
   "code/experiments/report_smooth_curvature.py": "711110f4df476b50f666f0075c63744d76487d3c84bdd47434058f7036e0eefb",
@@ -633,7 +633,7 @@
   "verification/check_balanced_results.py": "5a3e0bd2a3aeb7fb0cd92cd37121254d34443bd40854778295017f6bf0486f25",
   "verification/check_global_results.py": "839db647c22913f476e0c8709ac4d7b61afc65dea86852b73c1a8deee7b86980",
   "verification/check_reproduction.py": "d8b05a8732dd911810e81be4a2ecd602ae852ea71ee99fb0cbf9b52d500f16ca",
-  "verification/check_transition_results.py": "77a8cde27801661a8a3da3d2750c4f3b06086b6fe45ffdd3707cc4495982c11d",
+  "verification/check_transition_results.py": "b4ab923222342e6cabaf3bba074c2a470108b021d0904ca2cc292d0610b73caf",
   "verification/jogo_table_values.json": "b3b84dc553f7bd8eb526c985cd359eee3de1db9207ac7fedbf92c86a1d4655cc",
   "verification/requirements.txt": "d6e85591b541272b0d2009cac10d074513f8b5a15dde49a6b354794f29479e1f",
   "verification/transition_table_values.json": "a959934374fead4a44579532dfe3beda157b1fc14f63b598fa9ac41a2de2c03c"
