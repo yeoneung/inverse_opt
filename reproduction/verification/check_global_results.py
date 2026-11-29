@@ -69,6 +69,16 @@ def main():
     checked = load('independent_result_checks.json')
     assert checked['passed'] and checked['cases'] == len(checked['rows']) == 27
     assert checked['anchors'] == sum(len(row['anchors']) for row in checked['rows']) == 92
+    capacity_labels = {row['label'] for row in p4['cases'] + p8['cases']}
+    archived_battery_labels = {row['exchange']['label'] for row in battery['rows']}
+    assert capacity_labels.isdisjoint(archived_battery_labels)
+    assert capacity_labels | archived_battery_labels == {row['label'] for row in checked['rows']}
+    published_capacity = [row for row in checked['rows'] if row['label'] in capacity_labels]
+    archived_battery = [row for row in checked['rows'] if row['label'] in archived_battery_labels]
+    capacity_anchor_count = sum(len(row['anchors']) for row in published_capacity)
+    archived_battery_anchor_count = sum(len(row['anchors']) for row in archived_battery)
+    assert len(published_capacity) == 18 and capacity_anchor_count == 75
+    assert len(archived_battery) == 9 and archived_battery_anchor_count == 17
     for row in checked['rows']:
         old = raw[row['label']]['history'][-1]
         expected_upper = (math.sqrt(old['oracle']['upper']) + row['anchor_shift']) ** 2
@@ -125,6 +135,10 @@ def main():
     assert [group['first_call_detections'] for group in stage_groups.values()] == [2, 6, 0]
     assert [group['global_solver_calls_median'] for group in stage_groups.values()] == [2, 1, 8.5]
     print(json.dumps({'passed': True, 'cases': 27, 'anchor_checks': 92,
+                      'published_capacity_cases': len(published_capacity),
+                      'published_capacity_anchors': capacity_anchor_count,
+                      'archived_battery_cases': len(archived_battery),
+                      'archived_battery_anchors': archived_battery_anchor_count,
                       'positive_counts': [6, 6, 5, 7],
                       'capacity_first_call_detections': [2, 6, 0],
                       'capacity_global_calls_medians': [2, 1, 8.5],
