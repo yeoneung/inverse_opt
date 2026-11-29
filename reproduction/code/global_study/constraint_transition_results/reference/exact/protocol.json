@@ -1,0 +1,40 @@
+{
+  "exploratory": true,
+  "constructed_mechanism": true,
+  "offsets": [
+    -1.5,
+    -1.0,
+    -0.5,
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0,
+    1.5
+  ],
+  "beta": 0.1111111111111111,
+  "radius": 0.5,
+  "noise_width": 0.08,
+  "latent_dimension": 4,
+  "horizon_slots": 8,
+  "unknown_prior": [
+    -1,
+    1
+  ],
+  "oracle_seconds": 3.0,
+  "maximum_mixed_iterations": 5,
+  "only_changed_physical_input": "target terminal minimum energy",
+  "unchanged": [
+    "Q",
+    "G",
+    "c",
+    "tariff",
+    "load",
+    "power limits",
+    "source observation",
+    "source context",
+    "latent prior"
+  ],
+  "all_conditions_retained": true,
+  "manuscript_modified": false
+}

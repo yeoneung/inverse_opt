@@ -1,0 +1,122 @@
+{
+  "label": "power_stress_P0p5_s0p75",
+  "family": "power_stress",
+  "power_limit_kw": 0.5,
+  "offset_ratio": 0.75,
+  "default_passed": true,
+  "passed": true,
+  "default_detected": true,
+  "detected": true,
+  "default_validated_certificate": 9.771597020979267e-05,
+  "new_refined_certificate": 0.0009088111931594492,
+  "best_validated_certificate": 0.0009088111931594492,
+  "default_capture_fraction_interval": [
+    0.06541904958035169,
+    0.06560821488875727
+  ],
+  "refined_capture_fraction_interval": [
+    0.6084324228356115,
+    0.6101917621664021
+  ],
+  "reference_penalty_interval": [
+    0.0014893862053018214,
+    0.0014936929049966083
+  ],
+  "actual_algorithm_anchor": [
+    -0.24531609170233165,
+    -0.07838360912710174,
+    -0.045511360267363465,
+    -0.01015761761251821,
+    0.01897205521435208,
+    0.0690385943182411,
+    0.11908455335127473,
+    0.12987599686047002
+  ],
+  "fresh_reconstruction_anchor": [
+    -0.24531609170233165,
+    -0.07838360912710174,
+    -0.045511360267363465,
+    -0.01015761761251821,
+    0.01897205521435208,
+    0.0690385943182411,
+    0.11908455335127473,
+    0.12987599686047002
+  ],
+  "independent_reconstruction_shift": 0.0,
+  "extra_projection_qps": 16,
+  "fresh_variance": 0.046119453984083104,
+  "fresh_distance": 0.030148170643665217,
+  "transferred_global_upper": 0.04611955498408321,
+  "extra_global_oracle": {
+    "upper": 0.04611955498408321,
+    "incumbent": 0.04611945498408314,
+    "lower": 0.04611945498408314,
+    "raw_solver_upper": 0.04611945498408321,
+    "raw_solver_incumbent": 0.04611945498408321,
+    "box_upper": 3.3563277528940616,
+    "status": "optimal",
+    "status_code": 2,
+    "gap": 0.0,
+    "absolute_gap": 1.000000000722645e-07,
+    "variables": 76,
+    "nodes": 1167.0,
+    "solutions": 1,
+    "parameter": [
+      -1.0,
+      1.0,
+      1.0,
+      -1.0
+    ],
+    "response": [
+      -0.38195092114519325,
+      -0.16303592375865938,
+      -0.07208315995636722,
+      0.04606739293331372,
+      0.13536047082046937,
+      0.11789326646192921,
+      0.09708434045316769,
+      0.12987599686047002
+    ],
+    "maximum_kkt_residual": 2.5439719775199876e-15,
+    "projection_difference": 1.1102230246251565e-16,
+    "objective_difference": 6.938893903907228e-17,
+    "solver_seconds": 0.30299997329711914,
+    "independent_projection_residual": 4.440892098500626e-16,
+    "parameter_clipping_inf_norm": 0.0,
+    "warm_witness_kkt_residual": 2.5439719775199876e-15,
+    "build_seconds": 0.002876000013202429,
+    "validation_seconds": 0.000527799827978015,
+    "geometry_seconds": 0.0,
+    "witness_seconds": 0.0,
+    "total_seconds": 0.30623169988393784,
+    "solver": "Gurobi",
+    "solver_version": [
+      14,
+      0,
+      0
+    ],
+    "complementarity": "bigm",
+    "objective_form": "stationarity",
+    "slater_margin": 0.12337632547278776,
+    "maximum_dual_bound": 1.945145980213742,
+    "exact_zero_multipliers": 0,
+    "capacity_structure_cut_added": false,
+    "capacity_stationarity_upper": null,
+    "quadratic_objective_nonzeros": 32,
+    "secant_error_bound": 0.0,
+    "pwl_segments": null,
+    "upper_backoff": 1e-07,
+    "threads": 1,
+    "seed": 271127
+  },
+  "maximum_independent_projection_kkt_residual": 2.220446049250313e-15,
+  "default_complete_seconds": 0.38081800006330013,
+  "extra_complete_seconds": 0.3864303999580443,
+  "complete_default_plus_refinement_seconds": 0.7672484000213444,
+  "initial_prior_queries": 16,
+  "default_global_calls": 1,
+  "total_global_calls": 2,
+  "warning_messages": [
+    "Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information."
+  ]
+}

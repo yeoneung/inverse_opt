@@ -1,0 +1,86 @@
+
+Gurobi 14.0.0 (win64) logging started Sun Nov 29 09:47:54 2026
+
+Set parameter OutputFlag to value 1
+Gurobi Optimizer version 14.0.0 build v14.0.0rc1 (win64 - Windows 10.0 (19045.2))
+
+CPU model: Intel(R) Core(TM) i9-14900KF, instruction set [SSE2|AVX|AVX2]
+Thread count: 24 physical cores, 32 logical processors, using up to 1 threads
+
+Non-default parameters:
+TimeLimit  3
+FeasibilityTol  1e-08
+IntFeasTol  1e-08
+MIPGap  1e-07
+MIPGapAbs  1e-08
+OptimalityTol  1e-08
+LogToConsole  0
+NonConvex  2
+Seed  271127
+Threads  1
+
+Optimize a model with 40 rows, 76 columns and 440 nonzeros (Max)
+Model fingerprint: 0x9b7a9503
+Model has 40 linear objective coefficients and an objective constant of -2.1268102035576547e-01
+Model has 32 quadratic objective terms
+Model has 64 simple general constraints
+  64 INDICATOR
+Variable types: 44 continuous, 32 integer (32 binary)
+Coefficient statistics:
+  Matrix range     [3e-03, 8e+00]
+  Objective range  [1e-01, 2e+01]
+  QObjective range [9e-03, 7e-01]
+  Bounds range     [1e-01, 3e+00]
+  RHS range        [4e-02, 2e+01]
+  GenCon rhs range [7e-01, 2e+01]
+  GenCon coe range [3e-03, 8e+00]
+
+Loaded user MIP start with objective 0.0459148
+
+Presolve added 14 rows and 0 columns
+Presolve removed 0 rows and 16 columns
+Presolve time: 0.00s
+Presolved: 119 rows, 94 columns, 515 nonzeros
+Presolved model has 32 bilinear constraint(s)
+
+Solving non-convex MIQCP to global optimality
+
+Variable types: 75 continuous, 19 integer (19 binary)
+
+Root relaxation: objective 7.499465e-01, 118 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0    0.74995    0   34    0.04591    0.74995  1533%     -    0s
+     0     0    0.37769    0   24    0.04591    0.37769   723%     -    0s
+     0     0    0.33856    0   23    0.04591    0.33856   637%     -    0s
+     0     0    0.32192    0   23    0.04591    0.32192   601%     -    0s
+     0     0    0.32169    0   23    0.04591    0.32169   601%     -    0s
+     0     0    0.31953    0   23    0.04591    0.31953   596%     -    0s
+     0     0    0.31931    0   23    0.04591    0.31931   595%     -    0s
+     0     0    0.31931    0   23    0.04591    0.31931   595%     -    0s
+     0     0    0.31931    0   23    0.04591    0.31931   595%     -    0s
+     0     0    0.31721    0   23    0.04591    0.31721   591%     -    0s
+     0     0    0.31721    0   23    0.04591    0.31721   591%     -    0s
+     0     2    0.31696    0   23    0.04591    0.31696   590%     -    0s
+*  206    43              12       0.0459148    0.13174   187%  10.1    0s
+
+Cutting planes:
+  Gomory: 1
+  Cover: 1
+  MIR: 2
+  Flow cover: 2
+  RLT: 29
+  Relax-and-lift: 1
+
+Explored 350 nodes (3463 simplex iterations) in 0.14 seconds (0.08 work units)
+Thread count was 1 (of 32 available processors)
+
+Solution count 2: 0.0459148 0.0459148 
+No other solutions better than 0.0459148
+
+Optimal solution found (tolerance 1.00e-07)
+Warning: max constraint violation (3.5457e-08) exceeds tolerance
+Warning: max general constraint violation (3.5457e-08) exceeds tolerance
+Best objective 4.591478561747e-02, best bound 4.591478497974e-02, gap 0.0000%

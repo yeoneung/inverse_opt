@@ -1,5 +1,20 @@
 Quadratic projection and minimax recovery experiments
 
+FIXED-PRIOR CONSTRAINT TRANSITION
+global_study/constraint_transition_results contains all 36 reference,
+deployment and uniform-refinement conditions, protocols and warnings.
+The synthetic prior, known metric and source context are fixed across
+the terminal/power sweep. The construction deliberately tests the derived
+switching mechanism; it is not a calibrated market-data benchmark.
+  python -I verification/check_transition_results.py
+  python -I code/global_study/check_transition_geometry.py
+  python -I code/global_study/report_transition.py
+Optional fresh global rerun (install global_study/requirements-global.txt):
+  python -I code/global_study/transition_study.py --output NEW_TRANSITION
+A fresh one-condition run can add --powers 0.5 --offsets 0.5. Existing
+recorded results are never overwritten. Reference solves and deployment
+timing are separate; no reference center is supplied to deployment.
+
 Use Python 3.12 and install code/requirements.txt. From the package root:
   python -I code/run_checks.py
   python -I code/run_numerics.py --prefix NEW_NAME --balanced-only

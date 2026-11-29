@@ -1,0 +1,90 @@
+
+Gurobi 14.0.0 (win64) logging started Sun Nov 29 09:47:43 2026
+
+Set parameter LogFile to value "power_0p5_offset_m1p5_proper_min.log"
+Gurobi Optimizer version 14.0.0 build v14.0.0rc1 (win64 - Windows 10.0 (19045.2))
+
+CPU model: Intel(R) Core(TM) i9-14900KF, instruction set [SSE2|AVX|AVX2]
+Thread count: 24 physical cores, 32 logical processors, using up to 1 threads
+
+Non-default parameters:
+TimeLimit  3
+FeasibilityTol  1e-08
+IntFeasTol  1e-08
+MIPGap  1e-07
+MIPGapAbs  1e-08
+OptimalityTol  1e-08
+LogToConsole  0
+Seed  271127
+Threads  1
+
+Optimize a model with 40 rows, 77 columns and 440 nonzeros (Min)
+Model fingerprint: 0x6d5fe781
+Model has 1 linear objective coefficients
+Model has 16 quadratic constraints
+Model has 64 simple general constraints
+  64 INDICATOR
+Variable types: 45 continuous, 32 integer (32 binary)
+Coefficient statistics:
+  Matrix range     [3e-03, 8e+00]
+  QMatrix range    [1e+00, 1e+00]
+  QLMatrix range   [3e-03, 2e+00]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [3e-02, 1e+00]
+  RHS range        [4e-02, 2e+01]
+  QRHS range       [4e-02, 1e+00]
+  GenCon rhs range [5e-01, 2e+01]
+  GenCon coe range [3e-03, 8e+00]
+
+Loaded user MIP start with objective 0.2692
+
+Presolve added 17 rows and 0 columns
+Presolve removed 0 rows and 27 columns
+Presolve time: 0.00s
+Presolved: 58 rows, 58 columns, 380 nonzeros
+Presolved model has 8 quadratic constraint(s)
+Variable types: 42 continuous, 16 integer (16 binary)
+
+Root relaxation: objective 0.000000e+00, 34 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0    0.00000    0    6    0.26920    0.00000   100%     -    0s
+     0     0    0.18437    0    8    0.26920    0.18437  31.5%     -    0s
+     0     0    0.23262    0    6    0.26920    0.23262  13.6%     -    0s
+     0     0    0.23323    0    6    0.26920    0.23323  13.4%     -    0s
+     0     0    0.24314    0    6    0.26920    0.24314  9.68%     -    0s
+     0     0    0.24314    0    6    0.26920    0.24314  9.68%     -    0s
+     0     0    0.24504    0    5    0.26920    0.24504  8.97%     -    0s
+     0     0    0.24504    0    5    0.26920    0.24504  8.97%     -    0s
+     0     0    0.24523    0    5    0.26920    0.24523  8.90%     -    0s
+     0     0    0.24524    0    5    0.26920    0.24524  8.90%     -    0s
+     0     0    0.24528    0    4    0.26920    0.24528  8.88%     -    0s
+     0     0    0.24533    0    4    0.26920    0.24533  8.87%     -    0s
+     0     0    0.24533    0    4    0.26920    0.24533  8.87%     -    0s
+     0     0    0.24533    0    4    0.26920    0.24533  8.87%     -    0s
+H    0     0                       0.2458768    0.24533  0.22%     -    0s
+H    0     0                       0.2458766    0.24533  0.22%     -    0s
+     0     0    0.24554    0    2    0.24588    0.24554  0.14%     -    0s
+     0     0    0.24559    0    -    0.24588    0.24559  0.12%     -    0s
+     0     0    0.24576    0    1    0.24588    0.24576  0.05%     -    0s
+     0     0    0.24577    0    -    0.24588    0.24577  0.04%     -    0s
+     0     0    0.24587    0    -    0.24588    0.24587  0.00%     -    0s
+     0     0    0.24587    0    -    0.24588    0.24587  0.00%     -    0s
+     0     0    0.24588    0    -    0.24588    0.24588  0.00%     -    0s
+     0     0    0.24588    0    -    0.24588    0.24588  0.00%     -    0s
+     0     0    0.24588    0    -    0.24588    0.24588  0.00%     -    0s
+     0     0    0.24588    0    -    0.24588    0.24588  0.00%     -    0s
+     0     0          -    0         0.24588    0.24588  0.00%     -    0s
+
+Cutting planes:
+  OA: 39
+
+Explored 1 nodes (363 simplex iterations) in 0.03 seconds (0.02 work units)
+Thread count was 1 (of 32 available processors)
+
+Solution count 1: 0.245877 
+
+Optimal solution found (tolerance 1.00e-07)
+Best objective 2.458766149991e-01, best bound 2.458765906832e-01, gap 0.0000%

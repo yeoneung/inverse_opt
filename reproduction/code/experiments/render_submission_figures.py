@@ -8,6 +8,7 @@ the exact plotted arrays, source hashes, panel mappings, and export checks.
 from __future__ import annotations
 
 import argparse
+import importlib.util
 from collections import defaultdict
 from hashlib import sha256
 import json
@@ -46,6 +47,8 @@ SOURCES = {
     "battery_reference": CODE / "global_study/battery_tight_reference.json",
     "battery_grid": CODE / "global_study/battery_grid_validation/runs.json",
     "rational_geometry": CODE / "src/polygon_recovery.py",
+    "transition_references": CODE / "global_study/constraint_transition_results/references.json",
+    "transition_refinement": CODE / "global_study/constraint_transition_results/refinement.json",
 }
 
 
@@ -383,7 +386,7 @@ def figure4():
     }
 
 
-def figure5():
+def figure_battery_baseline():
     tight = read_json(SOURCES["battery_reference"])["rows"][0]
     assert tight["label"] == "battery_corner_q8_p4_cosine"
     hours = np.arange(9) * 3
@@ -450,6 +453,13 @@ def figure5():
     }
 
 
+def figure5():
+    spec = importlib.util.spec_from_file_location('transition_figure', CODE/'global_study/report_transition.py')
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module.battery_figure()
+
+
 def inspect_pdf(path):
     """Optional PDF-level checks; rendering itself needs only Matplotlib/NumPy."""
     try:
@@ -506,7 +516,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=ROOT / "figures")
     parser.add_argument("--checks", type=Path,
-                        default=ROOT / "verification/length_revision_20261128/figure_checks.json")
+                        default=ROOT / "verification/strengthening_20261129/figure_checks.json")
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     args.checks.parent.mkdir(parents=True, exist_ok=True)

@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "fresh_case": {
+    "power_limit_kw": 0.5,
+    "offset_ratio": 0.5
+  },
+  "reference_passed": true,
+  "deployment_passed": true,
+  "refinement_passed": true,
+  "maximum_reference_endpoint_difference": 0.0,
+  "reference_excess_percent_interval": [
+    25.01956717463516,
+    25.02795335282737
+  ],
+  "default_certificate": 0.000372531138230367,
+  "refined_certificate": 0.008827952156505274,
+  "refined_capture_fraction_interval": [
+    0.6121164274202943,
+    0.6122992746487934
+  ],
+  "known_full_rank_prior_preserved": true,
+  "no_reference_center_used_in_deployment": true,
+  "source": "Fresh portable-driver smoke in a temporary output folder; canonical original measured records unchanged."
+}

@@ -1,0 +1,11 @@
+{
+  "time_limit_per_global_call_seconds": 3.0,
+  "maximum_iterations": 10,
+  "initial_queries": 16,
+  "initialization": "All sixteen prior-box corners; no supplied mixed center.",
+  "validation": "Independent Gurobi forward-QP reconstruction and contact/SOCP checks with upper-bound transfer.",
+  "complete_timing": "Outer measured time includes deployment plus all independent validation and bookkeeping; instance construction and independent risk references excluded.",
+  "references_are_read_only": true,
+  "conditions": 36,
+  "all_conditions_retained": true
+}

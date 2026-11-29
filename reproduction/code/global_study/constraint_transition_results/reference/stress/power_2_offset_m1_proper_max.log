@@ -1,0 +1,94 @@
+
+Gurobi 14.0.0 (win64) logging started Sun Nov 29 09:47:55 2026
+
+Set parameter OutputFlag to value 1
+Gurobi Optimizer version 14.0.0 build v14.0.0rc1 (win64 - Windows 10.0 (19045.2))
+
+CPU model: Intel(R) Core(TM) i9-14900KF, instruction set [SSE2|AVX|AVX2]
+Thread count: 24 physical cores, 32 logical processors, using up to 1 threads
+
+Non-default parameters:
+TimeLimit  3
+FeasibilityTol  1e-08
+IntFeasTol  1e-08
+MIPGap  1e-07
+MIPGapAbs  1e-08
+OptimalityTol  1e-08
+LogToConsole  0
+NonConvex  2
+Seed  271127
+Threads  1
+
+Optimize a model with 40 rows, 76 columns and 440 nonzeros (Max)
+Model fingerprint: 0x28dacd15
+Model has 40 linear objective coefficients and an objective constant of -2.6388888888888878e-01
+Model has 32 quadratic objective terms
+Model has 64 simple general constraints
+  64 INDICATOR
+Variable types: 44 continuous, 32 integer (32 binary)
+Coefficient statistics:
+  Matrix range     [3e-03, 8e+00]
+  Objective range  [4e-02, 2e+01]
+  QObjective range [9e-03, 7e-01]
+  Bounds range     [2e-02, 3e+00]
+  RHS range        [4e-02, 2e+01]
+  GenCon rhs range [7e-01, 2e+01]
+  GenCon coe range [3e-03, 8e+00]
+
+Loaded user MIP start with objective 0.2692
+
+Presolve added 34 rows and 3 columns
+Presolve time: 0.00s
+Presolved: 139 rows, 113 columns, 643 nonzeros
+Presolved model has 32 bilinear constraint(s)
+
+Solving non-convex MIQCP to global optimality
+
+Variable types: 85 continuous, 28 integer (28 binary)
+
+Root relaxation: objective 1.622045e+00, 137 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0    1.62205    0   36    0.26920    1.62205   503%     -    0s
+     0     0    0.91482    0   31    0.26920    0.91482   240%     -    0s
+     0     0    0.91482    0   31    0.26920    0.91482   240%     -    0s
+     0     0    0.81024    0   30    0.26920    0.81024   201%     -    0s
+     0     0    0.77086    0   29    0.26920    0.77086   186%     -    0s
+     0     0    0.76990    0   29    0.26920    0.76990   186%     -    0s
+     0     0    0.61251    0   29    0.26920    0.61251   128%     -    0s
+     0     0    0.59928    0   29    0.26920    0.59928   123%     -    0s
+     0     0    0.56840    0   29    0.26920    0.56840   111%     -    0s
+     0     0    0.56835    0   29    0.26920    0.56835   111%     -    0s
+     0     0    0.55623    0   29    0.26920    0.55623   107%     -    0s
+     0     0    0.55230    0   29    0.26920    0.55230   105%     -    0s
+     0     0    0.51795    0   30    0.26920    0.51795  92.4%     -    0s
+     0     0    0.51766    0   30    0.26920    0.51766  92.3%     -    0s
+     0     0    0.51189    0   31    0.26920    0.51189  90.2%     -    0s
+     0     0    0.51138    0   31    0.26920    0.51138  90.0%     -    0s
+     0     0    0.49776    0   35    0.26920    0.49776  84.9%     -    0s
+     0     0    0.49776    0   35    0.26920    0.49776  84.9%     -    0s
+     0     0    0.48682    0   33    0.26920    0.48682  80.8%     -    0s
+     0     0    0.48405    0   32    0.26920    0.48405  79.8%     -    0s
+     0     0    0.48119    0   32    0.26920    0.48119  78.7%     -    0s
+     0     0    0.47942    0   32    0.26920    0.47942  78.1%     -    0s
+     0     0    0.46897    0   32    0.26920    0.46897  74.2%     -    0s
+     0     0    0.46770    0   32    0.26920    0.46770  73.7%     -    0s
+     0     0    0.46764    0   32    0.26920    0.46764  73.7%     -    0s
+     0     0    0.46764    0   32    0.26920    0.46764  73.7%     -    0s
+     0     2    0.46764    0   32    0.26920    0.46764  73.7%     -    0s
+
+Cutting planes:
+  Cover: 5
+  MIR: 1
+  RLT: 39
+
+Explored 181 nodes (2775 simplex iterations) in 0.13 seconds (0.09 work units)
+Thread count was 1 (of 32 available processors)
+
+Solution count 1: 0.2692 
+No other solutions better than 0.2692
+
+Optimal solution found (tolerance 1.00e-07)
+Best objective 2.692000000000e-01, best bound 2.692000000000e-01, gap 0.0000%

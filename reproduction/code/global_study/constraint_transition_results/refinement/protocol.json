@@ -1,0 +1,10 @@
+{
+  "rule": "One extra3-second global upper-bound call for every one of36 conditions, including all zero/default detections.",
+  "supplied_center": "Only the actual Algorithm-2 independently validated anchor; no reference center.",
+  "extra_global_calls": 1,
+  "time_limit_seconds": 3.0,
+  "target_upper": null,
+  "costs": "Default full pipeline/validation time plus entire measured extra stage, including rebuilt bounds, independent forward QPs, conic check and bound transfer.",
+  "all_conditions_retained": true,
+  "no_new_algorithm_claim": true
+}

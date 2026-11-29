@@ -1,0 +1,180 @@
+{
+  "label": "power_stress_P0p5_s0p75",
+  "family": "power_stress",
+  "power_limit_kw": 0.5,
+  "offset_ratio": 0.75,
+  "terminal_min_kwh": 15.99401339266611,
+  "reference_passed": true,
+  "passed": true,
+  "source_fit_margin": 2.5276050487695976,
+  "deployment": {
+    "label": "power_stress_P0p5_s0p75",
+    "p": 4,
+    "q": 8,
+    "history": [
+      {
+        "iteration": 0,
+        "anchor": [
+          -0.24531609170233165,
+          -0.07838360912710161,
+          -0.04551136026736338,
+          -0.01015761761251818,
+          0.01897205521435209,
+          0.06903859431824134,
+          0.11908455335127491,
+          0.12987599686047008
+        ],
+        "variance": 0.046119453984083104,
+        "sample_upper": 0.04611945598408314,
+        "adaptive_distance": 0.030148170643665453,
+        "original_distance": 0.030148170643665453,
+        "certificate": 9.77159702099592e-05,
+        "oracle": {
+          "upper": 0.046930650207032715,
+          "incumbent": 0.04611945498408314,
+          "lower": 0.04611945498408314,
+          "raw_solver_upper": 0.04693055020703271,
+          "raw_solver_incumbent": 0.046119454984083104,
+          "box_upper": 3.3563277528940616,
+          "status": "interrupted",
+          "status_code": 11,
+          "gap": 0.017586834519825435,
+          "absolute_gap": 0.0008111952229495761,
+          "variables": 76,
+          "nodes": 730.0,
+          "solutions": 1,
+          "parameter": [
+            -1.0,
+            1.0,
+            1.0,
+            -1.0
+          ],
+          "response": [
+            -0.3819509211451932,
+            -0.16303592375865936,
+            -0.07208315995636719,
+            0.04606739293331377,
+            0.13536047082046943,
+            0.11789326646192927,
+            0.09708434045316772,
+            0.12987599686047013
+          ],
+          "maximum_kkt_residual": 1.106753577673203e-15,
+          "projection_difference": 0.0,
+          "objective_difference": 3.469446951953614e-17,
+          "solver_seconds": 0.2109999656677246,
+          "independent_projection_residual": 4.440892098500626e-16,
+          "parameter_clipping_inf_norm": 0.0,
+          "warm_witness_kkt_residual": 1.106753577673203e-15,
+          "build_seconds": 0.0025318001862615347,
+          "validation_seconds": 0.0005103000439703465,
+          "geometry_seconds": 0.0,
+          "witness_seconds": 0.0,
+          "total_seconds": 0.21384680015034974,
+          "solver": "Gurobi",
+          "solver_version": [
+            14,
+            0,
+            0
+          ],
+          "complementarity": "bigm",
+          "objective_form": "stationarity",
+          "slater_margin": 0.12337632547278776,
+          "maximum_dual_bound": 1.945145980213742,
+          "exact_zero_multipliers": 0,
+          "capacity_structure_cut_added": false,
+          "capacity_stationarity_upper": null,
+          "quadratic_objective_nonzeros": 32,
+          "secant_error_bound": 0.0,
+          "pwl_segments": null,
+          "upper_backoff": 1e-07,
+          "threads": 1,
+          "seed": 271127
+        }
+      }
+    ],
+    "detected": true,
+    "certificate": 9.77159702099592e-05,
+    "geometry_seconds": 0.01765919988974929,
+    "initial_query_seconds": 0.002075699856504798,
+    "initial_queries": 16,
+    "additional_forward_queries": 1,
+    "stopping_reason": "positive_certificate",
+    "anchor_seconds": 0.025899000000208616,
+    "distance_seconds": 0.029892100021243095,
+    "oracle_seconds": 0.2138837999664247,
+    "validation_seconds": 0.0,
+    "total_seconds": 0.2897556000389159
+  },
+  "independent_validation": {
+    "label": "power_stress_P0p5_s0p75",
+    "passed": true,
+    "detected": true,
+    "original_detected": true,
+    "validated_certificate": 9.771597020979267e-05,
+    "validated_anchor": [
+      -0.24531609170233165,
+      -0.07838360912710174,
+      -0.045511360267363465,
+      -0.01015761761251821,
+      0.01897205521435208,
+      0.0690385943182411,
+      0.11908455335127473,
+      0.12987599686047002
+    ],
+    "validated_variance": 0.046119453984083104,
+    "validated_distance": 0.030148170643665217,
+    "anchor_shift": 3.487786548978575e-16,
+    "transferred_global_upper": 0.04693065020703287,
+    "independent_repair_seconds": 0.06024340004660189,
+    "original_pipeline_seconds": 0.2897556000389159,
+    "pipeline_and_repair_seconds": 0.34999900008551776,
+    "maximum_independent_projection_kkt_residual": 2.220446049250313e-15,
+    "anchors": [
+      {
+        "iteration": 0,
+        "contact_mean_residual": 1.1449174941446927e-16,
+        "contact_variance": 0.04611945498408313,
+        "reported_variance": 0.046119453984083104,
+        "original_anchor_has_exact_contact_representation": true,
+        "stored_response_vs_independent_QP": 1.1102230246251565e-16,
+        "maximum_dual_residual": 4.951763052131815e-13,
+        "maximum_distance_gap": 1.0005984237004828e-07,
+        "saved_vs_recomputed_distance": 0.0,
+        "prior_violation": 0.0,
+        "independent_feasible_risk": 0.04611945498408314,
+        "upper_risk": 0.046930650207032715,
+        "recomputed_certificate": 9.77159702099592e-05
+      }
+    ]
+  },
+  "validated_certificate": 9.771597020979267e-05,
+  "detected": true,
+  "capture_fraction_interval": [
+    0.06541904958035169,
+    0.06560821488875727
+  ],
+  "reference_penalty_interval": [
+    0.0014893862053018214,
+    0.0014936929049966083
+  ],
+  "initial_corner_queries": 16,
+  "global_calls": 1,
+  "deployment_outer_seconds": 0.28976489999331534,
+  "independent_validation_outer_seconds": 0.0910531000699848,
+  "complete_measured_seconds": 0.38081800006330013,
+  "complete_stage_seconds": {
+    "geometry_seconds": 0.01765919988974929,
+    "initial_query_seconds": 0.002075699856504798,
+    "anchor_seconds": 0.025899000000208616,
+    "distance_seconds": 0.029892100021243095,
+    "oracle_seconds": 0.2138837999664247,
+    "validation_seconds": 0.0
+  },
+  "maximum_validated_anchor_physical_violation": 0.0,
+  "warning_messages": [
+    "Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.",
+    "Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.",
+    "Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information."
+  ]
+}
