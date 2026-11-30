@@ -114,9 +114,10 @@ whereas the four- and eight-parameter rows still give no certificate.
 
 Figure~\ref{fig:balanced-scaling} shows the obstruction at fixed action
 dimension $q=32$. A positive certificate requires the squared separation
-to exceed $U-\nu$ at the sampled center. Affine-response checks reduce
-this difference enough for two parameters, but the upper bound remains
-too loose in the higher-dimensional rows. Using the covering-only bound
+to exceed $U-\nu$ at the sampled center. At 513 queries, affine-response
+checks reduce the excess below the squared separation for two parameters. In the
+higher-dimensional rows, the upper-bound excess still exceeds the squared
+separation. Using the covering-only bound
 on the same queried responses detects only 4 of the 30 problems.
 
 """ + figure + '\n'
