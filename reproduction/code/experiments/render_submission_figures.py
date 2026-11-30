@@ -275,7 +275,7 @@ def figure3():
                    frameon=False, borderaxespad=0)
 
     stage_keys = ["forward_seconds", "anchor_seconds", "upper_seconds", "remaining"]
-    stage_labels = ["Queries", "Anchors", "Upper bound", "SOCP + other"]
+    stage_labels = ["Queries", "Sampled centers", "Upper bound", "SOCP + other"]
     stage_colors = ["#5680a8", "#dbb372", "#72a889", "#aaa5b8"]
     base = np.zeros(3)
     timing = {}
@@ -293,7 +293,7 @@ def figure3():
         base += heights
         timing[stage] = heights
     axes[1].set_xticks(range(3), ["p = 2", "p = 4", "p = 8"])
-    axes[1].set(xlabel="Latent dimension (action dimension 32)", ylabel="Wall-clock time (ms)")
+    axes[1].set(xlabel="Parameter dimension ($q=32$)", ylabel="Wall-clock time (ms)")
     axes[1].legend(loc="upper left", frameon=False, ncol=2, columnspacing=0.9,
                    handlelength=1.5)
     axes[1].set_ylim(0, max(base) * 1.32)

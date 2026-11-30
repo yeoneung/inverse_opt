@@ -107,33 +107,17 @@ def compact_render(report):
     figure = figure.replace(r'\caption{Left:', r'\caption{(a):').replace('Right: complete timing', '(b): complete timing')
     figure = figure.replace('median total.}', 'median total}')
     table_scaling = table_scaling.replace('the global risk upper bound and', 'calculation of the global risk upper bound and')
-    low, high = [100*x for x in summary['affine_box_fraction_in_successful_p2_runs']]
-    text = r"""The small reference comparison in
-Appendix~\ref{sec:balanced-reference} uses action dimension $q=4$ and
-parameter dimensions $p=2,3$, with six cases of each. Independent global
-references establish positive penalties in all twelve cases. With 513
-queries, the query method detects four of the six
-two-parameter cases and none of the six three-parameter cases; the
-covering-only bound detects none. Thus the failures cannot be attributed
-to a vanishing penalty.
-
-Increasing action dimension while keeping two objective parameters still
-permits detection: all six cases are detected at each of $q=8$ and $q=32$
-with 513 queries. Table~\ref{tab:balanced-scaling} retains the full sweep.
-Its zero entries at higher parameter dimensions identify where the global
-risk bound and sampled center need further work.
-
+    text = r"""Table~\ref{tab:balanced-scaling} compares detection as the query budget
+increases. At 513 queries the two-parameter rows are fully detected,
+whereas the four- and eight-parameter rows still give no certificate.
 """ + table_scaling + r"""
 
-Figure~\ref{fig:balanced-scaling} explains the difference. Detection
-requires the squared separation to exceed $U-\nu$. Local affine-response
-checks reduce this excess enough in the two-parameter cases, but not in
-the tested higher-dimensional cases. The covering-only bound detects
-4/30 larger instances from the same queried responses.
-In successful two-parameter runs, """ + f'{low:.1f}--{high:.1f}' + r"""\% of retained
-boxes have a verified affine response. These are counts of boxes, not
-parameter-volume fractions or distinct regions. Complete timings include
-all queries, center updates, global bounds and conic checks.
+Figure~\ref{fig:balanced-scaling} shows the obstruction at fixed action
+dimension $q=32$. A positive certificate requires the squared separation
+to exceed $U-\nu$ at the sampled center. Affine-response checks reduce
+this difference enough for two parameters, but the upper bound remains
+too loose in the higher-dimensional rows. Using the covering-only bound
+on the same queried responses detects only 4 of the 30 problems.
 
 """ + figure + '\n'
     return text, summary
@@ -247,7 +231,7 @@ calibration only and is identified as such below.
 
 REFERENCE_COMPARISON
 
-\subsection{Global-Solver Settings and Checks}
+\subsection{Global-Solver Settings and Checks}\label{sec:global-settings}
 The exchange implementation uses Gurobi 14.0.0 \citep{gurobi2026}.
 Separate Gurobi and SCIP 10.0.2 formulations \citep{achterberg2009}
 were checked against complete-region reference
@@ -260,9 +244,30 @@ Optimization Suite 10.0}, 2025 technical report,
 \href{https://arxiv.org/abs/2511.18580}{arXiv:2511.18580}).
 
 
-The separate eight-parameter cohort uses seeds 846100--846102 and capacity
-factors $0.7$ and $1.4$. Its initial six-iteration pilot, the extension to
-twenty iterations and every final condition are retained with the code.
+The four-parameter runs use the $(q,p)=(16,4)$ and $(32,4)$
+instances from Table~\ref{tab:balanced-scaling}, with a 20-second limit
+per global call and at most ten exchange iterations. The additional
+$(q,p)=(12,8)$ family uses the same capacity generation rule, seeds
+846100--846102 and capacity factors $0.7$ and $1.4$; all singular values
+of $\boldsymbol{G}$ equal $0.75$. Its first six-iteration pilot failed
+on the first condition. The final protocol allows twenty iterations
+and 15 seconds per global call, and reports all six conditions.
+The pilot and every final outcome are supplied with the code.
+The global runs and their matched $(12,8)$ query comparison each use one
+execution per condition; the query times in
+Table~\ref{tab:balanced-scaling} summarize three repetitions.
+
+Eight of the twelve four-parameter detections occur after corner
+initialization and the first global call; four require added responses.
+In the eight-parameter family, none is detected at the first call and
+the runs use five to fifteen calls. The smallest positive bound is
+$1.27\times10^{-5}$ after forward and conic checks and center correction.
+The unsuccessful condition takes 226.60 seconds. A separate 60-second
+global solve on an original $(q,p)=(32,8)$ instance also gives no
+positive bound, so the smaller-action family does not resolve that
+row of Table~\ref{tab:balanced-scaling}.
+
+AFFINE_BOX_COVERAGE
 """
 
 
@@ -302,13 +307,19 @@ penalty interval, including zero detections.
 
 
 def computational_details(report):
-    legacy, _, _ = parts(report)
+    legacy, _, summary = parts(report)
     # Keep numerical diagnostics and calibration values without interrupting main results.
     diagnostics = legacy.split(r'\subsection{Numerical Acceptance Checks}', 1)[1]
     diagnostics = diagnostics.replace('These floating-point diagnostics do not replace interval validation.', '')
     protocol = PROTOCOL_DETAILS.replace('SCALAR_COST_TABLE', scalar_cost_table()).replace('REFERENCE_COMPARISON', reference_comparison(report))
     protocol = protocol.replace('global upper-risk calculation', 'global risk upper bound calculation').replace('anchors.', 'sampled centers.').replace('reconstructed witnesses', 'reconstructed responses').replace('anchor correction', 'center correction')
     protocol = protocol.replace('generated as in\nSection~\\ref{sec:scalar-capacity}', 'generated by the scalar draws above')
+    low, high = [100*x for x in summary['affine_box_fraction_in_successful_p2_runs']]
+    coverage = (f'In the successful two-parameter runs at 513 queries, {low:.1f}--{high:.1f}\\%\n'
+                'of the parameter boxes have a verified affine response. These are box\n'
+                'counts, not parameter-volume fractions or numbers of distinct critical\n'
+                'regions. The calculation uses partial affine-response information.\n')
+    protocol = protocol.replace('AFFINE_BOX_COVERAGE', coverage)
     protocol += 'The exhaustive reference is a transparent small-instance baseline, not an optimized global solver.\n'
     text = protocol + r"""
 \subsection{Reference Accuracy and Numerical Acceptance}

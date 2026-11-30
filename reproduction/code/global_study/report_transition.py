@@ -105,8 +105,8 @@ def battery_figure():
         ax.axvline(peak,color='#777777',linestyle=':',linewidth=.8)
         ax.set_xlabel('Terminal minimum (kWh)')
         ax.set_xticks([4,12,20]);ax.grid(alpha=.15)
-    axes[0].set_ylabel('Relative excess (%)');axes[0].set_ylim(-1,38)
-    axes[1].set_ylabel('Absolute risk difference');axes[1].set_ylim(-.0005,.023)
+    axes[0].set_ylabel('Relative consistency cost (%)');axes[0].set_ylim(-1,38)
+    axes[1].set_ylabel('Absolute penalty');axes[1].set_ylim(-.0005,.023)
     axes[1].ticklabel_format(axis='y',style='plain',useOffset=False)
     primary=refs[(.5,.5)]
     schedules=primary['schedules'];hours=np.arange(9)*3
