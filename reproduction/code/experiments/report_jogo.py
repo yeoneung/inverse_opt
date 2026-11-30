@@ -55,11 +55,12 @@ def parts(report):
         'The contrast with the generic capacity problems isolates two different\n'
         'obstacles: a shrinking geometric lower bound and a loose global upper risk.',
         'The lower values agree with the closed form $1/(4p^2)$ in\n'
-        'Appendix~\\ref{sec:allocation-certificate}, up to the stated numerical\n'
-        'backoffs. The analytical upper risk leaves $U-\\nu$ approximately\n'
+        'Appendix~\\ref{sec:allocation-certificate}, up to the recorded numerical\n'
+        'tolerances. The analytical upper risk leaves $U-\\nu$ approximately\n'
         '$1.1\\times10^{-8}$. These detections check the certificate formula\n'
         'under a known global bound; they are not evidence that adaptive\n'
         'partitioning scales to these latent dimensions.')
+    controls = controls.replace('latent map', 'parameter map').replace('latent dimensions', 'parameter dimensions')
     scaling = r'\subsection{Query Budgets and Complete Computational Cost}' + scaling
     scaling = scaling.replace(
         'Table~\\ref{tab:balanced-scaling} reports the larger coupled-capacity problems.',
@@ -107,17 +108,19 @@ def compact_render(report):
     figure = figure.replace('median total.}', 'median total}')
     table_scaling = table_scaling.replace('the global risk upper bound and', 'calculation of the global risk upper bound and')
     low, high = [100*x for x in summary['affine_box_fraction_in_successful_p2_runs']]
-    text = r"""Independent global references establish positive penalties in all twelve
-$q=4$ cases. With 513 queries, the query method detects four of the six
+    text = r"""The small reference comparison in
+Appendix~\ref{sec:balanced-reference} uses action dimension $q=4$ and
+parameter dimensions $p=2,3$, with six cases of each. Independent global
+references establish positive penalties in all twelve cases. With 513
+queries, the query method detects four of the six
 two-parameter cases and none of the six three-parameter cases; the
 covering-only bound detects none. Thus the failures cannot be attributed
-to a vanishing penalty. Appendix~\ref{sec:balanced-reference} gives the
-reference construction and detailed comparison.
+to a vanishing penalty.
 
-Increasing action dimension while keeping two latent parameters still
+Increasing action dimension while keeping two objective parameters still
 permits detection: all six cases are detected at each of $q=8$ and $q=32$
 with 513 queries. Table~\ref{tab:balanced-scaling} retains the full sweep.
-Its zero entries at higher latent dimensions identify where the global
+Its zero entries at higher parameter dimensions identify where the global
 risk bound and sampled center need further work.
 
 """ + table_scaling + r"""
@@ -193,7 +196,7 @@ $G=0.75Q_p$, where the columns of $Q_p$ are orthonormal. Its singular
 values are therefore equal: the added directions are not small
 perturbations of one hidden line. For fixed $q$ and seed, the matrices use
 the first $p$ columns of one shared orthogonal basis. In particular, the
-$q=32$ sweep changes latent dimension while retaining the target and all
+$q=32$ sweep changes parameter dimension while retaining the target and all
 previously included parameter directions.
 
 These classes are compatible with actual inverse observations. On the
@@ -289,7 +292,7 @@ def reference_comparison(report):
     table = table.replace('query and anchor costs', 'query and sampled-center costs')
     return r"""Table~\ref{tab:balanced-reference} compares the independent reference risks
 with the 513-query certificates. Reference lower bounds establish positive
-penalties in all six cases at each latent dimension. The query method
+penalties in all six cases at each parameter dimension. The query method
 detects four of the six two-parameter cases and none of the three-parameter
 cases; the covering-only bound detects none of the twelve. Capture is
 the median ratio of the lower penalty to the midpoint of its reference
