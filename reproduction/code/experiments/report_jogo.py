@@ -12,6 +12,33 @@ style = importlib.util.module_from_spec(style_spec)
 style_spec.loader.exec_module(style)
 
 
+def scalar_effect_sizes():
+    """Describe the complete saved scalar study without selecting on size."""
+    import numpy as np
+    data = json.loads((ROOT / 'code/results/scalar_capacity/runs.json').read_text())
+    cases = data['cases']
+    threshold = 1e-7
+    positive = [case for case in cases if case['actual_penalty'] > threshold]
+
+    def percentages(rows):
+        return np.array([max(0., 100. * (case['ratio'] - 1.)) for case in rows])
+
+    values = percentages(positive)
+    q25, median, q75 = np.quantile(values, [.25, .5, .75], method='linear')
+    return dict(
+        definition='Relative consistency cost in percent: 100*(single/mixed - 1).',
+        cases=len(cases), positive_cases=len(positive), positive_penalty_threshold=threshold,
+        quantile_method='linear', all_case_median_percent=float(np.median(percentages(cases))),
+        positive_case_quartiles_percent=[float(q25), float(q75)],
+        positive_case_median_percent=float(median), positive_case_maximum_percent=float(values.max()),
+        positive_case_dimension_medians_percent={
+            str(q): float(np.median(percentages([case for case in positive if case['dimension'] == q])))
+            for q in sorted({case['dimension'] for case in cases})},
+        positive_cases_per_dimension={str(q): sum(case['dimension'] == q for case in positive)
+            for q in sorted({case['dimension'] for case in cases})},
+        scope='Descriptive saved-instance statistics; no experimental rerun or population inference.')
+
+
 def parts(report):
     original, summary = base.render(report)
     reference, rest = original.split(r'\subsection{Latent Dimension and Complete Computational Cost}', 1)
@@ -296,6 +323,10 @@ def render(report):
 
 
 if __name__ == '__main__':
+    import sys
+    if sys.argv[1:] == ['--scalar-effect-sizes']:
+        print(json.dumps(scalar_effect_sizes(), indent=2))
+        raise SystemExit(0)
     report = json.loads(base.RESULT.read_text())
     text, summary = render(report)
     controls = parts(report)[1]

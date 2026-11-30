@@ -1,5 +1,5 @@
 {
-  "code/README.txt": "e901069f43aa2f4099e6da5aca25bc8e70544f1bb66051b5516985b732a51622",
+  "code/README.txt": "bcc552661356b71dfa7f78896dadb229b70f3c48dab5ea31a3144a0b1b80c721",
   "code/environment-lock.txt": "f860ab68645ee59d49d41456b4a8afe8f6481cda51d4a6b63d19b24c8bc5de6b",
   "code/experiments/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "code/experiments/anisotropic_controls.py": "173c8b2b7dc4e666f2374a65f2c20c9be3512c1dcba7ec4eeaa8fc95130f66e6",
@@ -17,7 +17,7 @@
   "code/experiments/render_submission_figures.py": "724f0f1c8f90afe00b1bfb600d95d55684fa35c8be93402072683258bd165972",
   "code/experiments/report_balanced_base.py": "6164cf61be98d7ce7111beb8ee2359e0f97b3d065ad7f87a243f60f7a3928298",
   "code/experiments/report_consistency_separation.py": "81d863f0ba914e64ba8bbe405f99c9911310342f874656a3f61182c8d34421ec",
-  "code/experiments/report_jogo.py": "f6b268444b7f8a27f20d3108fc056fdfbdbc9565e332bba281ad24a09c9f5b9d",
+  "code/experiments/report_jogo.py": "9a40456283f74cd7e93176ee0ca8430f2920ce16b58842dc1dd46ba13a06231f",
   "code/experiments/report_multidimensional.py": "5319cc0464a267982d6bb45e9950dadc44102fe7fe50b73d0dc81745fb12e149",
   "code/experiments/report_scalar_studies.py": "3e7d1cdbb04db8c12671a9a49573e77a3e1c52c9728e7d086b91de4e2ddcb17f",
   "code/experiments/report_smooth_curvature.py": "711110f4df476b50f666f0075c63744d76487d3c84bdd47434058f7036e0eefb",

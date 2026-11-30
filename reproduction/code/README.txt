@@ -84,6 +84,10 @@ The reproduction checker permits numerical tolerance and excludes timings.
 
 HEADLINE SCALAR STUDY
 experiments/scalar_capacity.py reproduces the 120 scalar capacity cases.
+From the package root, this prints the saved-instance effect-size distribution:
+  python -I code/experiments/report_jogo.py --scalar-effect-sizes
+It reports all-case and positive-case medians separately and makes no
+population-level inference. It does not rerun or retime the experiments.
 At 129 shared queries the original and adaptive bounds detect 5 and 71
 positive cases, respectively. The folded-ball study is an implementation
 control with an analytical upper bound; it does not test adaptive partitioning.
