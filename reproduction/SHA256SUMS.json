@@ -17,7 +17,7 @@
   "code/experiments/render_submission_figures.py": "9182a505db7f3bcf4271300b4e73ccab35faeba1b4b9623a3919b32ba2218600",
   "code/experiments/report_balanced_base.py": "6164cf61be98d7ce7111beb8ee2359e0f97b3d065ad7f87a243f60f7a3928298",
   "code/experiments/report_consistency_separation.py": "81d863f0ba914e64ba8bbe405f99c9911310342f874656a3f61182c8d34421ec",
-  "code/experiments/report_jogo.py": "907bee1edc57669c928c899e8705f61549b4ef305c956aca9b7c1313be414be9",
+  "code/experiments/report_jogo.py": "a9bcd3f8d890a63333d4fd921140dbfdf7ab8b9be851a10b91cbd24b0f2e979a",
   "code/experiments/report_multidimensional.py": "5319cc0464a267982d6bb45e9950dadc44102fe7fe50b73d0dc81745fb12e149",
   "code/experiments/report_scalar_studies.py": "3e7d1cdbb04db8c12671a9a49573e77a3e1c52c9728e7d086b91de4e2ddcb17f",
   "code/experiments/report_smooth_curvature.py": "711110f4df476b50f666f0075c63744d76487d3c84bdd47434058f7036e0eefb",

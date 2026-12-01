@@ -250,7 +250,10 @@ per global call and at most ten exchange iterations. The additional
 $(q,p)=(12,8)$ family uses the same capacity generation rule, seeds
 846100--846102 and capacity factors $0.7$ and $1.4$; all singular values
 of $\boldsymbol{G}$ equal $0.75$. The protocol allows twenty iterations
-and 15 seconds per global call. Results for all six conditions are reported.
+and 15 seconds per global call.
+These limits were set after a first run with six iterations gave no
+detection on the first condition; that run is included with the code.
+Results for all six conditions are reported.
 The global runs and their matched $(12,8)$ query comparison each use one
 execution per condition; the query times in
 Table~\ref{tab:balanced-scaling} summarize three repetitions.
