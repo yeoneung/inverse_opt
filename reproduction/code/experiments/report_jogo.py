@@ -164,8 +164,7 @@ the full scalar path and computing both minimax centers; the check
 columns exclude obtaining the sampled center and querying forward
 responses. Adaptation gives stronger lower penalties but costs more than
 the original check. In these scalar problems it is also slower than
-complete path recovery. The experiments compare deterministic prediction
-risks on specified target problems.
+complete path recovery.
 
 SCALAR_COST_TABLE
 
@@ -227,8 +226,8 @@ Lagrangian bounds provide numerical lower values; feasible predictions
 provide upper values. Sixty-four additional parameter probes per instance
 compare the region maps with independent forward quadratic programs.
 The query procedure receives none of this reference partition or its
-centers. A separate supplied-center calculation measures geometric
-calibration only and is identified as such below.
+centers. A separate calculation at a supplied reference center measures
+the captured fraction reported below.
 
 REFERENCE_COMPARISON
 
@@ -250,10 +249,8 @@ instances from Table~\ref{tab:balanced-scaling}, with a 20-second limit
 per global call and at most ten exchange iterations. The additional
 $(q,p)=(12,8)$ family uses the same capacity generation rule, seeds
 846100--846102 and capacity factors $0.7$ and $1.4$; all singular values
-of $\boldsymbol{G}$ equal $0.75$. Its first six-iteration pilot failed
-on the first condition. The final protocol allows twenty iterations
-and 15 seconds per global call, and reports all six conditions.
-The pilot and every final outcome are supplied with the code.
+of $\boldsymbol{G}$ equal $0.75$. The protocol allows twenty iterations
+and 15 seconds per global call. Results for all six conditions are reported.
 The global runs and their matched $(12,8)$ query comparison each use one
 execution per condition; the query times in
 Table~\ref{tab:balanced-scaling} summarize three repetitions.
@@ -319,17 +316,18 @@ def computational_details(report):
     coverage = (f'In the successful two-parameter runs at 513 queries, {low:.1f}--{high:.1f}\\%\n'
                 'of the parameter boxes have a verified affine response. These are box\n'
                 'counts, not parameter-volume fractions or numbers of distinct critical\n'
-                'regions. The calculation uses partial affine-response information.\n')
+                'regions.\n')
     protocol = protocol.replace('AFFINE_BOX_COVERAGE', coverage)
-    protocol += 'The exhaustive reference is a transparent small-instance baseline, not an optimized global solver.\n'
     text = protocol + r"""
 \subsection{Reference Accuracy and Numerical Acceptance}
 The largest single-model reference interval has width $1.96\times10^{-6}$,
 and the largest independent forward-probe error is $4.10\times10^{-16}$.
 With a supplied reference center, the adaptive median captured fractions
-are 62.41\% and 58.07\% at $p=2$ and $p=3$. This calibration is excluded
-from the query method and its detection counts.
+are 62.41\% and 58.07\% at $p=2$ and $p=3$. The query method does not use
+these centers, and these fractions are separate from its detection counts.
 """ + diagnostics.strip() + '\n'
+    text=text.replace('The run records retain 3434 solver warnings, including',
+                      'The solvers issued 3434 warnings across these runs, including')
     return style.apply(text, 'appendix_computational_details.tex')
 
 

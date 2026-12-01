@@ -66,7 +66,7 @@ def render_table():
         cells=[f'{np.mean(reporting_bands(refs[(power,offset)])['relative_percent']):.2f}' for power in POWERS]
         rows.append(f'{offset:g} & {terminal:.3f} & '+' & '.join(cells)+r'\\')
     return r'''\begin{table}[htbp]\centering\small
-\caption{Relative consistency excesses (\%) in all 36 fixed-prior battery
+\caption{Relative consistency costs (\%) in all 36 fixed-prior battery
 conditions. Columns identify converter power limits. Entries are midpoints
 of independent global risk-ratio intervals, rounded to two decimals;
 zero means below displayed precision. The $4$-kW column also has the exact
